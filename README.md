@@ -1,6 +1,12 @@
-# Chromium base
+<div align="center">
+
+# Chromium Base
+
+[![Build and smoke test](https://github.com/LittleKu/base/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/LittleKu/base/actions/workflows/build.yml)
 
 [简体中文](README.zh-CN.md)
+
+</div>
 
 ## Features
 
