@@ -16,10 +16,9 @@ def update_lastchange(root, revision):
     ], text=True).strip()
     environment = dict(os.environ, BASE_COMMIT_HASH=revision,
                        BASE_COMMIT_SUBMISSION_MS=str(int(timestamp) * 1000))
-    for arguments in (("-o", "build/util/LASTCHANGE"),
-                      ("--minibranch-out", "build/util/MINIBRANCH")):
-        subprocess.run([sys.executable, "build/util/lastchange.py", *arguments],
-                       cwd=root, env=environment, check=True)
+    subprocess.run([sys.executable, "build/util/lastchange.py",
+                    "-o", "build/util/LASTCHANGE"],
+                   cwd=root, env=environment, check=True)
 
 
 if __name__ == "__main__":

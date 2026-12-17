@@ -46,7 +46,7 @@ set "CIPD_CACHE_DIR=%CD%\cipd_cache"
 
 ```bat
 git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git depot_tools
-git -C depot_tools checkout b86fc981b72ab966f8260f73b4eca600b3b12677
+git -C depot_tools checkout c4cdaeebba9b9ed92d041997317ffdbd042158ac
 
 set "DEPOT_TOOLS_UPDATE=0"
 set "DEPOT_TOOLS_WIN_TOOLCHAIN=0"
@@ -130,7 +130,7 @@ export CIPD_CACHE_DIR="$PWD/cipd_cache"
 
 ```bash
 git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git depot_tools
-git -C depot_tools checkout b86fc981b72ab966f8260f73b4eca600b3b12677
+git -C depot_tools checkout c4cdaeebba9b9ed92d041997317ffdbd042158ac
 
 export DEPOT_TOOLS_UPDATE=0
 export PATH="$PWD/depot_tools:$PATH"
@@ -171,4 +171,5 @@ When opening a new terminal, return to `~/chromium-base`, restore the environmen
 
 ## Upgrade history
 
+- **Chromium 159.0.8154.108**: Updated the `base` sources, build configuration, toolchains, and dependencies.
 - **Chromium 158.0.8127.37**: Updated the `base` sources, build configuration, toolchains, and dependencies.

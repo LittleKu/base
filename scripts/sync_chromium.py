@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 CHROMIUM_URL = "https://chromium.googlesource.com/chromium/src.git"
-DEPOT_TOOLS_REVISION = "b86fc981b72ab966f8260f73b4eca600b3b12677"
+DEPOT_TOOLS_REVISION = "c4cdaeebba9b9ed92d041997317ffdbd042158ac"
 SOURCE_DIRS = ("base", "build", "buildtools", "testing", "third_party", "tools")
 
 

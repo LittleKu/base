@@ -30,7 +30,7 @@ jobs:
           if not exist work\vpython mkdir work\vpython
           git config --global core.longpaths true
           git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git depot_tools || exit /b 1
-          git -C depot_tools checkout b86fc981b72ab966f8260f73b4eca600b3b12677 || exit /b 1
+          git -C depot_tools checkout c4cdaeebba9b9ed92d041997317ffdbd042158ac || exit /b 1
           echo %GITHUB_WORKSPACE%\depot_tools>>%GITHUB_PATH%
       - name: Install Windows SDK 10.0.28000.2526
         shell: pwsh
@@ -82,7 +82,7 @@ jobs:
         run: |
           mkdir -p work/temp work/vpython
           git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git depot_tools
-          git -C depot_tools checkout b86fc981b72ab966f8260f73b4eca600b3b12677
+          git -C depot_tools checkout c4cdaeebba9b9ed92d041997317ffdbd042158ac
           echo "$GITHUB_WORKSPACE/depot_tools" >> "$GITHUB_PATH"
       - name: Install Linux build prerequisite
         if: runner.os == 'Linux'

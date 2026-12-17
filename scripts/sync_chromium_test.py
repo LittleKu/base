@@ -134,7 +134,7 @@ class SyncSourceTest(unittest.TestCase):
             with patch.object(update_lastchange, "subprocess") as process:
                 process.check_output.side_effect = subprocess.check_output
                 update_lastchange.update_lastchange(project, first)
-            self.assertEqual(process.run.call_count, 2)
+            self.assertEqual(process.run.call_count, 1)
             for call in process.run.call_args_list:
                 self.assertEqual(call.kwargs["env"]["BASE_COMMIT_HASH"], first)
                 self.assertEqual(call.kwargs["env"]["BASE_COMMIT_SUBMISSION_MS"],
