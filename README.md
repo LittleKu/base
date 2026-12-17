@@ -59,7 +59,7 @@ With automatic updates disabled for the pinned version, the last command explici
 #### 3. Fetch the repository, sources, and dependencies
 
 ```bat
-call gclient config --unmanaged --name=src --cache-dir "%CD%\git_cache" https://github.com/LittleKu/base.git
+call gclient config --unmanaged --name=src --cache-dir "%CD%\..\chromium-base-git-cache" https://github.com/LittleKu/base.git
 call vpython3 depot_tools\gsutil.py version
 call gclient sync --no-history
 cd src
@@ -142,7 +142,7 @@ On Linux, the first `gclient` invocation initializes the required tools automati
 
 ```bash
 gclient config --unmanaged --name=src \
-  --cache-dir "$PWD/git_cache" https://github.com/LittleKu/base.git
+  --cache-dir "$PWD/../chromium-base-git-cache" https://github.com/LittleKu/base.git
 vpython3 depot_tools/gsutil.py version
 gclient sync --no-history
 cd src
