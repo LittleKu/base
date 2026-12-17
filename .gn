@@ -23,6 +23,9 @@ default_args = {
   enable_chromium_prelude = true
   enable_js_protobuf = false
 
+  # Standalone builds disable PartitionAlloc's allocator shim, which AllocToken requires.
+  use_alloc_token = false
+
   is_perfetto_embedder = true
 
   gtest_enable_absl_printers = true

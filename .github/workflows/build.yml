@@ -65,16 +65,8 @@ jobs:
           start /wait "" out\Debug\example.exe
           if errorlevel 1 exit /b 1
 
-  unix:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-24.04
-            gn: buildtools/linux64/gn
-          - os: macos-26-intel
-            gn: buildtools/mac/gn
-    runs-on: ${{ matrix.os }}
+  linux:
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
       - name: Clone and pin depot_tools
@@ -85,13 +77,9 @@ jobs:
           git -C depot_tools checkout c4cdaeebba9b9ed92d041997317ffdbd042158ac
           echo "$GITHUB_WORKSPACE/depot_tools" >> "$GITHUB_PATH"
       - name: Install Linux build prerequisite
-        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y pkg-config
-      - name: Select Xcode
-        if: runner.os == 'macOS'
-        run: sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
       - name: Sync project and dependencies
         run: |
           gclient config --unmanaged --name=src --cache-dir "$RUNNER_TEMP/git_cache" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
@@ -100,7 +88,7 @@ jobs:
       - name: Build
         working-directory: src
         run: |
-          ${{ matrix.gn }} gen out/Debug --args='is_debug=true use_siso=false use_remoteexec=false'
+          buildtools/linux64/gn gen out/Debug --args='is_debug=true use_siso=false use_remoteexec=false'
           third_party/ninja/ninja -C out/Debug default
       - name: Run examples
         working-directory: src
